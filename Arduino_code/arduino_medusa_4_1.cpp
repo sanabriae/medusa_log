@@ -78,6 +78,7 @@ void setup() {
   
   // Escaneo robusto con reintentos
   sensors.begin();
+   sensors.setResolution(10); // Configura todos los sensores a 10 bits (elegir la resolucion del DS18b20: 9=0.5, 10=0.25, 11=0.125, 12=0.0062)
   delay(200);
   numSensors = sensors.getDeviceCount();
   
@@ -159,7 +160,7 @@ void crearCabeceraSiNecesario() {
 void logData() {
   // Petición y espera de conversión explícita a 12 bits (750 ms)
   sensors.requestTemperatures();
-  delay(750); 
+  delay(250); //cambiar estos valores entre 100, 200, 400, 750 segin sean 9, 10, 11, 12 bit de resolucion
 
   DateTime now = rtc.now();
   File f = LittleFS.open("/datos.csv", FILE_APPEND);
