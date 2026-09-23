@@ -1,20 +1,7 @@
 /*
-   PROYECTO: Medusa DataLogger V 4.1 (Modificado para Sincronización RTC)
+   PROYECTO: Medusa DataLogger V 4.1 
    DESCRIPCIÓN: DataLogger de bajo consumo optimizado para campo y laboratorio.
   
-   
-   MEJORAS V4.1:
-   1. Filtro Anti-Ruido y Reintento CRC: Elimina valores negativos anómalos (ej: -44°C)
-      y ceros reintentando la lectura en caliente si detecta corrupción de bits.
-   2. Tiempo de conversión DS18B20 garantizado (750 ms a 12 bits).
-   3. Lectura de estabilización inicial al arrancar el bus OneWire.
-   4. Sincronización f.flush() para evitar pérdida/corte de datos en memoria Flash.
-   5. Formato UNIX Timestamp para compatibilidad total con Excel.
-   6. Sincronización de Hora RTC: Añadido comando SET_TIME seguro para timestamps de 10 dígitos.
-
-   CONFIGURACIÓN ARDUINO IDE:
-   - Board: "ESP32C3 Dev Module"
-   - USB CDC On Boot: "Enabled"
 */
 
 #include <FS.h>
@@ -27,7 +14,7 @@
 #include <Wire.h>
 
 // === CONFIGURACIÓN DEL HARDWARE Y DISPOSITIVO ===
-const String LOGGER_ID = "20260907M_003_v4.1"; 
+const String LOGGER_ID = "20260907M_003_v4.1"; // opcional numero de serie, construido con el año mes dia M numero del equipo y version del programa
 #define ONE_WIRE_BUS 2
 #define BUTTON_PIN 0
 #define SERIAL_BAUD 115200
